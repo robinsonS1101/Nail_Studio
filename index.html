@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>💅 Nails Luxe - Sistema de Citas con Excel Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- APLICACIÓN PÚBLICA -->
+    <div id="publicApp">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#home" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>Nails Luxe</h1>
+                        </div>
+                    </a>
+                    <button class="btn btn-primary btn-sm" onclick="showLoginModal()">
+                        <i class="fas fa-lock"></i>
+                        <span>Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Salón Premium</span>
+                    </div>
+                    
+                    <h1>Cuidado Profesional para tus Uñas</h1>
+                    
+                    <p>Reserva tu cita fácilmente y disfruta de nuestros servicios profesionales de manicure y pedicure.</p>
+                    
+                    <div class="d-flex gap-2 justify-center">
+                        <a href="#booking" class="btn btn-primary">
+                            <i class="fas fa-calendar-check"></i>
+                            Reservar Ahora
+                        </a>
+                        <a href="#services" class="btn btn-outline">
+                            <i class="fas fa-spa"></i>
+                            Servicios
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULARIO DE RESERVA CON CALENDARIO -->
+        <section class="booking-section" id="booking">
+            <div class="container">
+                <div class="booking-container">
+                    <div class="booking-card">
+                        <div class="booking-title">
+                            <h2>Reservar Cita</h2>
+                            <p>Completa el formulario para agendar tu cita</p>
+                        </div>
+                        
+                        <form id="bookingForm">
+                            <!-- Datos personales -->
+                            <div class="form-group">
+                                <label class="form-label">Nombre completo *</label>
+                                <input type="text" id="clientName" class="form-control" placeholder="Tu nombre" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Teléfono *</label>
+                                <input type="tel" id="clientPhone" class="form-control" placeholder="Tu teléfono" required>
+                            </div>
+
+                            <!-- Servicios -->
+                            <div class="form-group">
+                                <label class="form-label">Servicio</label>
+                                <div class="services-grid" id="servicesScroll" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                                    <!-- Servicios se cargan aquí -->
+                                </div>
+                            </div>
+
+                            <!-- CALENDARIO COMPLETO -->
+                            <div class="form-group">
+                                <label class="form-label">Selecciona una fecha *</label>
+                                <div class="calendar-container">
+                                    <!-- Calendario se genera aquí -->
+                                </div>
+                                <input type="hidden" id="selectedDate" required>
+                                <div id="selectedDateDisplay" style="margin-top: var(--space-sm); font-size: 0.875rem; color: var(--primary); font-weight: 500;"></div>
+                            </div>
+
+                            <!-- Hora -->
+                            <div class="form-group">
+                                <label class="form-label">Hora *</label>
+                                <div class="time-grid" id="timeGrid">
+                                    <!-- Horas se generan aquí -->
+                                </div>
+                            </div>
+
+                            <!-- Notas -->
+                            <div class="form-group">
+                                <label class="form-label">Notas adicionales</label>
+                                <textarea id="notes" class="form-control" rows="3" placeholder="Alergias, preferencias, etc."></textarea>
+                            </div>
+
+                            <!-- Botón de reserva -->
+                            <button type="submit" class="btn btn-primary btn-full mt-4">
+                                <i class="fas fa-check-circle"></i>
+                                Confirmar Reserva
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section class="services-section" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Nuestros Servicios</h2>
+                    <p>Selecciona el servicio que deseas</p>
+                </div>
+
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Servicios completos se cargan aquí -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer" id="contact">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <h1>Nails Luxe</h1>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.875rem;">Salón profesional de uñas</p>
+                    </div>
+                    
+                    <div>
+                        <h3 style="color: var(--light); margin-bottom: var(--space-md); font-size: 1rem;">Contacto</h3>
+                        <ul class="footer-links">
+                            <li><a href="tel:+573016848410">📞 +57 3016848410</a></li>
+                            <li><a href="mailto:info@nailsluxe.com">✉️ info@nailsluxe.com</a></li>
+                            <li><a href="#">📍 Restrepo - Meta</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 style="color: var(--light); margin-bottom: var(--space-md); font-size: 1rem;">Horario</h3>
+                        <ul class="footer-links">
+                            <li>Lun-Vie: 8am - 6pm</li>
+                            <li>Sáb: 10am - 6pm</li>
+                            <li>Dom: 11am - 4pm</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Nails Luxe. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PANEL ADMINISTRATIVO COMPLETO -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <div class="container">
+                <div class="d-flex justify-between align-center">
+                    <h1 style="font-size: 1.25rem;">Panel de Administración</h1>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sheets btn-sm" onclick="configurarGoogleSheets()">
+                            <i class="fab fa-google"></i>
+                            Conectar Google Sheets
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="goBackToSite()">
+                            <i class="fas fa-arrow-left"></i>
+                            Volver
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="dashboard">Dashboard</button>
+                    <button class="admin-tab" data-tab="appointments">Citas</button>
+                    <button class="admin-tab" data-tab="clients">Clientes</button>
+                    <button class="admin-tab" data-tab="services">Servicios</button>
+                    <button class="admin-tab" data-tab="sheets">Google Sheets</button>
+                    <button class="admin-tab" onclick="logoutAdmin()" style="margin-left: auto; background: #F8D7DA; color: #721C24;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-content">
+            <!-- Contenido dinámico del panel admin -->
+            <div id="adminContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE LOGIN -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Acceso Administrativo</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Usuario</label>
+                        <input type="text" class="form-control" value="" placeholder="User" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" value="" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full mt-3">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Iniciar Sesión
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CONFIGURAR GOOGLE SHEETS -->
+    <div class="modal" id="sheetsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Configurar Google Sheets</h3>
+                <button class="modal-close" onclick="closeModal('sheetsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: var(--space-lg);">
+                    <div style="background: #f8f9fa; border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-md);">
+                        <h4 style="margin-bottom: var(--space-sm); font-size: 1rem;">📋 Instrucciones:</h4>
+                        <ol style="padding-left: var(--space-lg); color: var(--gray); font-size: 0.875rem;">
+                            <li style="margin-bottom: var(--space-xs);">Crea una hoja de cálculo en Google Sheets</li>
+                            <li style="margin-bottom: var(--space-xs);">Comparte la hoja con acceso de edición</li>
+                            <li style="margin-bottom: var(--space-xs);">Copia el ID de la hoja (de la URL)</li>
+                            <li>Pega el ID y haz clic en Conectar</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ID de Google Sheets</label>
+                        <input type="text" id="sheetId" class="form-control" placeholder="Ej: 1A2B3C4D5E6F..." value="1hZjmmKONLq1TfACtn75IuPlgHVoWF9FoiYqBcYHPG0U" readonly>
+                        <small style="color: var(--gray); font-size: 0.75rem; display: block; margin-top: 4px;">
+                            Tu Sheet ID ya está pre-configurado
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nombre de las hojas</label>
+                        <div class="d-flex gap-2">
+                            <input type="text" id="sheetServices" class="form-control" placeholder="Servicios" value="Servicios" readonly>
+                            <input type="text" id="sheetClients" class="form-control" placeholder="Clientes" value="Clientes" readonly>
+                            <input type="text" id="sheetAppointments" class="form-control" placeholder="Citas" value="Citas" readonly>
+                        </div>
+                        <small style="color: var(--gray); font-size: 0.75rem; display: block; margin-top: 4px;">
+                            Estos nombres son obligatorios para que funcione
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Clave API (opcional)</label>
+                        <input type="text" id="apiKey" class="form-control" placeholder="Tu clave API de Google" value="AIzaSyBpDUnTZgQVb8fKQ82Jwsp7s9NcRbXKQ9c">
+                        <small style="color: var(--gray); font-size: 0.75rem; display: block; margin-top: 4px;">
+                            Se usará una clave API pre-configurada
+                        </small>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('sheetsModal')" style="flex: 1;">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-sheets" onclick="conectarGoogleSheets()" style="flex: 1;">
+                        <i class="fab fa-google"></i>
+                        Conectar Ahora
+                    </button>
+                </div>
+
+                <div style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--gray-border);">
+                    <h4 style="margin-bottom: var(--space-sm); font-size: 1rem;">⚠️ Importante</h4>
+                    <p style="color: var(--gray); font-size: 0.875rem; margin-bottom: var(--space-md);">
+                        Asegúrate de que tu Google Sheets tenga las hojas: <strong>Servicios, Clientes y Citas</strong>
+                    </p>
+                    <a href="https://docs.google.com/spreadsheets/d/1hZjmmKONLq1TfACtn75IuPlgHVoWF9FoiYqBcYHPG0U" target="_blank" class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-external-link-alt"></i>
+                        Abrir tu Google Sheet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA SERVICIOS -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="serviceModalTitle">Nuevo Servicio</h3>
+                <button class="modal-close" onclick="closeModal('serviceModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="serviceForm">
+                    <input type="hidden" id="serviceId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nombre del Servicio *</label>
+                        <input type="text" id="serviceName" class="form-control" required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Precio ($) *</label>
+                            <input type="number" id="servicePrice" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Duración (min) *</label>
+                            <input type="number" id="serviceDuration" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Categoría *</label>
+                        <select id="serviceCategory" class="form-control" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="manos">Manos</option>
+                            <option value="pies">Pies</option>
+                            <option value="decorativas">Decorativas</option>
+                            <option value="especiales">Especiales</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Descripción</label>
+                        <textarea id="serviceDescription" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('serviceModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CITAS -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="appointmentModalTitle">Nueva Cita</h3>
+                <button class="modal-close" onclick="closeModal('appointmentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm">
+                    <input type="hidden" id="appointmentId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Cliente *</label>
+                        <select id="appointmentClient" class="form-control" required>
+                            <option value="">Seleccionar cliente</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Servicio *</label>
+                        <select id="appointmentService" class="form-control" required>
+                            <option value="">Seleccionar servicio</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Fecha *</label>
+                            <input type="date" id="appointmentDateAdmin" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Hora *</label>
+                            <select id="appointmentTimeAdmin" class="form-control" required>
+                                <option value="">Seleccionar hora</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Estado</label>
+                        <select id="appointmentStatus" class="form-control">
+                            <option value="pending">Pendiente</option>
+                            <option value="confirmed">Confirmada</option>
+                            <option value="completed">Completada</option>
+                            <option value="cancelled">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Notas</label>
+                        <textarea id="appointmentNotes" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('appointmentModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CLIENTES -->
+    <div class="modal" id="clientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="clientModalTitle">Nuevo Cliente</h3>
+                <button class="modal-close" onclick="closeModal('clientModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="clientForm">
+                    <input type="hidden" id="clientId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo *</label>
+                        <input type="text" id="clientNameAdmin" class="form-control" required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Teléfono *</label>
+                            <input type="tel" id="clientPhoneAdmin" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="clientEmailAdmin" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Notas</label>
+                        <textarea id="clientNotes" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('clientModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE NOTIFICACIONES -->
+    <div id="toastContainer"></div>
+
+    <!-- JAVASCRIPT COMPLETO CON GOOGLE SHEETS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
